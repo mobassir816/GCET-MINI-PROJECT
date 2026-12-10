@@ -1,0 +1,807 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+   Design tokens - Crafted with Apple Design and Unslop principles.
+   - Restrained, monochromatic neutral ramps (OLED black / Cupertino white).
+   - Single intentional accent (Apple SF Blue).
+   - Translucent glass layers, fine hairline borders, physical spring feedback.
+--------------------------------------------------------------------------- */
+:root {
+  --background: #fbfbfd;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: #f5f5f7;
+  --foreground: #1d1d1f;
+  --muted-foreground: #6e6e73;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.16);
+  --primary: #0071e3;
+  --primary-foreground: #ffffff;
+  --primary-soft: rgba(0, 113, 227, 0.08);
+  --ring: rgba(0, 113, 227, 0.35);
+  --success: #34c759;
+  --success-soft: rgba(52, 199, 89, 0.12);
+  --warning: #ff9500;
+  --warning-soft: rgba(255, 149, 0, 0.12);
+  --danger: #ff3b30;
+  --danger-soft: rgba(255, 59, 48, 0.12);
+  --info: #0071e3;
+  --info-soft: rgba(0, 113, 227, 0.08);
+  --shadow-color: 220 20% 50%;
+  color-scheme: light;
+
+  /* macOS desktop scene */
+  --wallpaper-1: rgba(0, 122, 255, 0.3);
+  --wallpaper-2: rgba(175, 82, 222, 0.22);
+  --wallpaper-3: rgba(90, 200, 250, 0.26);
+  --wallpaper-base: #eef3fa;
+  --window-tint: rgba(255, 255, 255, 0.78);
+  --window-border: rgba(0, 0, 0, 0.1);
+  --window-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 18px 48px -12px rgba(15, 23, 42, 0.28);
+  --titlebar-tint: rgba(246, 247, 250, 0.72);
+  --control-tint: rgba(0, 0, 0, 0.045);
+  --control-tint-strong: rgba(0, 0, 0, 0.08);
+  --segment-selected: #ffffff;
+}
+
+.dark {
+  --background: #000000;
+  --surface: #161618;
+  --surface-raised: #1c1c1e;
+  --surface-sunken: #0c0c0e;
+  --foreground: #f5f5f7;
+  --muted-foreground: #86868b;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --primary: #2997ff;
+  --primary-foreground: #000000;
+  --primary-soft: rgba(41, 151, 255, 0.12);
+  --ring: rgba(41, 151, 255, 0.45);
+  --success: #30d158;
+  --success-soft: rgba(48, 209, 88, 0.15);
+  --warning: #ff9f0a;
+  --warning-soft: rgba(255, 159, 10, 0.15);
+  --danger: #ff453a;
+  --danger-soft: rgba(255, 69, 58, 0.15);
+  --info: #64d2ff;
+  --info-soft: rgba(100, 210, 255, 0.15);
+  --shadow-color: 0 0% 0%;
+  color-scheme: dark;
+
+  /* macOS desktop scene */
+  --wallpaper-1: rgba(10, 132, 255, 0.5);
+  --wallpaper-2: rgba(191, 90, 242, 0.38);
+  --wallpaper-3: rgba(100, 210, 255, 0.22);
+  --wallpaper-base: #08080d;
+  --window-tint: rgba(30, 30, 34, 0.72);
+  --window-border: rgba(255, 255, 255, 0.12);
+  --window-shadow:
+    0 0 0 0.5px rgba(255, 255, 255, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.5),
+    0 24px 64px -16px rgba(0, 0, 0, 0.75);
+  --titlebar-tint: rgba(48, 48, 52, 0.66);
+  --control-tint: rgba(255, 255, 255, 0.06);
+  --control-tint-strong: rgba(255, 255, 255, 0.12);
+  --segment-selected: rgba(255, 255, 255, 0.16);
+}
+
+@theme inline {
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, -apple-system, sans-serif;
+  --font-mono:
+    ui-monospace, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --radius-card: 1rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    min-height: 100dvh;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--primary) 24%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  /* Smooth, slim Apple-style scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+
+  /* Tabular numbers for accurate alignments */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* Apple Glass Bar */
+  .glass-header {
+    background: color-mix(in srgb, var(--background) 75%, transparent);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Apple Card Material: Subtle hairline, soft diffuse depth */
+  .card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 140ms ease;
+  }
+
+  .card:hover {
+    box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.08);
+  }
+
+  .dark .card:hover {
+    box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.45);
+    border-color: var(--border-strong);
+  }
+
+  /* Apple Glass Floating Surface */
+  .glass-card {
+    background-color: color-mix(in srgb, var(--surface) 80%, transparent);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.06);
+  }
+
+  .dark .glass-card {
+    box-shadow: 0 16px 40px 0 rgba(0, 0, 0, 0.4);
+  }
+
+  /* Apple tactile physical press */
+  .apple-press {
+    transition: transform 100ms ease-out, opacity 100ms ease-out;
+  }
+  .apple-press:active {
+    transform: scale(0.975);
+  }
+
+  /* -------------------------------------------------------------------------
+   * macOS desktop scene
+   * A wallpaper, translucent windows with hairline chrome, a dock, and
+   * segmented controls. Everything here degrades to plain surfaces when
+   * backdrop-filter is unsupported.
+  ------------------------------------------------------------------------- */
+
+  .mac-wallpaper {
+    background-color: var(--wallpaper-base);
+    background-image:
+      radial-gradient(58rem 32rem at 10% -12%, var(--wallpaper-1), transparent 62%),
+      radial-gradient(46rem 28rem at 94% 0%, var(--wallpaper-2), transparent 58%),
+      radial-gradient(42rem 30rem at 55% 110%, var(--wallpaper-3), transparent 62%);
+  }
+
+  /* Window material: translucent, saturated, hairline-bordered. */
+  .mac-window {
+    border: 1px solid var(--window-border);
+    border-radius: 0.875rem;
+    background-color: var(--window-tint);
+    box-shadow: var(--window-shadow);
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    overflow: hidden;
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    .mac-window {
+      background-color: var(--surface);
+    }
+  }
+
+  .mac-titlebar {
+    display: flex;
+    min-height: 2.375rem;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0 0.875rem;
+    background-color: var(--titlebar-tint);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+  }
+
+  .mac-dot {
+    display: inline-block;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 9999px;
+    box-shadow:
+      inset 0 0 0 0.5px rgba(0, 0, 0, 0.16),
+      0 0.5px 1px rgba(0, 0, 0, 0.12);
+  }
+
+  .mac-dock {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.5rem;
+    padding: 0.5rem 0.625rem;
+    border: 1px solid var(--window-border);
+    border-radius: 1.25rem;
+    background-color: var(--window-tint);
+    box-shadow: var(--window-shadow);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+  }
+
+  .mac-dock-item {
+    border-radius: 0.875rem;
+    transition:
+      transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 160ms ease-out;
+  }
+
+  .mac-dock-item:hover,
+  .mac-dock-item:focus-visible {
+    transform: translateY(-0.375rem) scale(1.04);
+    background-color: var(--control-tint);
+  }
+
+  .mac-segment {
+    display: inline-flex;
+    gap: 0.125rem;
+    padding: 0.125rem;
+    border-radius: 0.5625rem;
+    background-color: var(--control-tint);
+    box-shadow: inset 0 0 0 0.5px var(--border);
+  }
+
+  .mac-segment-item {
+    border-radius: 0.4375rem;
+    padding: 0.1875rem 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .mac-segment-item[aria-selected='true'] {
+    background-color: var(--segment-selected);
+    color: var(--foreground);
+    box-shadow:
+      0 0 0 0.5px rgba(0, 0, 0, 0.08),
+      0 1px 2px rgba(0, 0, 0, 0.16);
+  }
+
+  .mac-panel {
+    border: 1px solid var(--border);
+    border-radius: 0.625rem;
+    background-color: color-mix(in srgb, var(--surface-sunken) 70%, transparent);
+  }
+
+  .mac-app-icon {
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 1.375rem;
+    color: #ffffff;
+    background-image:
+      linear-gradient(160deg, #4aa8ff 0%, #0a84ff 46%, #0060df 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+      0 10px 24px -8px rgba(10, 132, 255, 0.65);
+  }
+
+  .mac-menu-bar {
+    background-color: color-mix(in srgb, var(--background) 62%, transparent);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+  }
+
+  .prose-arcade {
+    color: var(--foreground);
+    line-height: 1.65;
+  }
+
+  .prose-arcade > * + * {
+    margin-top: 1rem;
+  }
+
+  .prose-arcade h1,
+  .prose-arcade h2,
+  .prose-arcade h3,
+  .prose-arcade h4 {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    margin-top: 2rem;
+  }
+
+  .prose-arcade h1 {
+    font-size: 1.75rem;
+  }
+
+  .prose-arcade h2 {
+    font-size: 1.35rem;
+  }
+
+  .prose-arcade h3 {
+    font-size: 1.125rem;
+  }
+
+  .prose-arcade p,
+  .prose-arcade li {
+    color: color-mix(in srgb, var(--foreground) 90%, var(--muted-foreground));
+  }
+
+  .prose-arcade ul,
+  .prose-arcade ol {
+    padding-left: 1.5rem;
+  }
+
+  .prose-arcade ul {
+    list-style: disc;
+  }
+
+  .prose-arcade ol {
+    list-style: decimal;
+  }
+
+  .prose-arcade li + li {
+    margin-top: 0.35rem;
+  }
+
+  .prose-arcade a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .prose-arcade blockquote {
+    border-left: 2px solid var(--primary);
+    padding-left: 1rem;
+    color: var(--muted-foreground);
+    font-style: italic;
+  }
+
+  .prose-arcade code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background-color: var(--surface-sunken);
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    padding: 0.125rem 0.375rem;
+  }
+
+  .prose-arcade pre {
+    background-color: var(--surface-sunken);
+    border: 1px solid var(--border);
+    border-radius: 0.875rem;
+    padding: 1rem;
+    overflow-x: auto;
+  }
+
+  .prose-arcade pre code {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-size: 0.85rem;
+  }
+
+  .prose-arcade table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  .prose-arcade th,
+  .prose-arcade td {
+    border: 1px solid var(--border);
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+  }
+
+  .prose-arcade img {
+    border-radius: 0.875rem;
+    max-width: 100%;
+  }
+
+  .prose-arcade hr {
+    border-color: var(--border);
+  }
+}
+
+/* Apple Fluid Animations */
+@keyframes apple-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: apple-fade-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+    transform: none !important;
+  }
+}
+/* ---------------------------------------------------------------------------
+   Landing page animations  (append to the end of frontend/src/index.css)
+   All motion is transform/opacity only, so it stays on the GPU.
+   The existing prefers-reduced-motion block at the bottom of index.css
+   already switches every animation/transition below off.
+--------------------------------------------------------------------------- */
+
+/* 1. Staggered entrance: <el class="anim-rise" style={{ '--d': '120ms' }}> */
+@keyframes anim-rise {
+  from { opacity: 0; transform: translateY(18px) scale(0.985); filter: blur(6px); }
+  to   { opacity: 1; transform: translateY(0) scale(1);        filter: blur(0); }
+}
+.anim-rise {
+  animation: anim-rise 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* 2. Scroll reveal (toggled by the <Reveal> component) */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 640ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 640ms cubic-bezier(0.16, 1, 0.3, 1),
+    translate 160ms ease-out,
+    box-shadow 160ms ease-out,
+    border-color 160ms ease-out;
+  transition-delay: var(--d, 0ms);
+}
+.reveal[data-visible='true'] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 3. Wallpaper: slow drifting colour blobs behind everything */
+@keyframes blob-drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(7%, 10%, 0) scale(1.18); }
+}
+@keyframes blob-drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.1); }
+  50%      { transform: translate3d(-9%, 6%, 0) scale(0.92); }
+}
+.mac-wallpaper > .wallpaper-blob {
+  position: absolute;
+  z-index: 0;
+  border-radius: 9999px;
+  filter: blur(70px);
+  pointer-events: none;
+  will-change: transform;
+}
+.mac-wallpaper > .wallpaper-blob.a {
+  width: 34rem; height: 34rem; left: -8rem; top: -10rem;
+  background: var(--wallpaper-1);
+  animation: blob-drift-a 18s ease-in-out infinite;
+}
+.mac-wallpaper > .wallpaper-blob.b {
+  width: 30rem; height: 30rem; right: -8rem; top: 2rem;
+  background: var(--wallpaper-2);
+  animation: blob-drift-b 22s ease-in-out infinite;
+}
+.mac-wallpaper > .wallpaper-blob.c {
+  width: 28rem; height: 28rem; left: 38%; bottom: -14rem;
+  background: var(--wallpaper-3);
+  animation: blob-drift-a 26s ease-in-out infinite reverse;
+}
+.mac-wallpaper > .container-above { position: relative; z-index: 1; }
+
+/* 4. Headline: gradient sweep across the second line */
+@keyframes text-sheen {
+  from { background-position: 0% 50%; }
+  to   { background-position: 200% 50%; }
+}
+.text-sheen {
+  background-image: linear-gradient(
+    100deg,
+    var(--foreground) 0%,
+    var(--primary) 30%,
+    #af52de 50%,
+    var(--primary) 70%,
+    var(--foreground) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-sheen 7s linear infinite;
+}
+
+/* 5. Pulsing "live" dot in the hero badge */
+@keyframes ping-ring {
+  0%   { transform: scale(1);   opacity: 0.55; }
+  80%, 100% { transform: scale(3.2); opacity: 0; }
+}
+.live-dot { position: relative; }
+.live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--primary);
+  animation: ping-ring 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* 6. Window: gentle idle float + entrance */
+@keyframes window-in {
+  from { opacity: 0; transform: translateY(40px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes window-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+.window-enter {
+  animation:
+    window-in 900ms cubic-bezier(0.16, 1, 0.3, 1) 350ms both,
+    window-float 7s ease-in-out 1.4s infinite;
+}
+.window-enter:hover { animation-play-state: running, paused; }
+
+/* 7. Array cells (binary-search demo) */
+@keyframes cell-pop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.22) translateY(-4px); }
+  100% { transform: scale(1) translateY(0); }
+}
+@keyframes cell-found {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 55%, transparent); }
+  100% { box-shadow: 0 0 0 16px transparent; }
+}
+.cell-pop   { animation: cell-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.cell-found { animation: cell-pop 520ms cubic-bezier(0.34, 1.56, 0.64, 1), cell-found 1.4s ease-out 2; }
+
+/* 8. Pointer labels slide in */
+@keyframes label-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.label-in { animation: label-in 260ms ease-out both; }
+
+/* 9. Step message swaps with a quick fade */
+@keyframes msg-in {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.msg-in { animation: msg-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* 10. Dock: neighbours lift a little when one icon is hovered (macOS feel) */
+.mac-dock-item:has(+ .mac-dock-item:hover),
+.mac-dock-item:hover + .mac-dock-item {
+  transform: translateY(-0.19rem) scale(1.02);
+}
+@keyframes dock-bounce {
+  0%, 100% { transform: translateY(0); }
+  35%      { transform: translateY(-0.7rem); }
+  65%      { transform: translateY(-0.1rem); }
+}
+.dock-intro > * { animation: dock-bounce 900ms cubic-bezier(0.28, 0.84, 0.42, 1) both; }
+.dock-intro > *:nth-child(1) { animation-delay: 1.2s; }
+.dock-intro > *:nth-child(2) { animation-delay: 1.32s; }
+.dock-intro > *:nth-child(3) { animation-delay: 1.44s; }
+.dock-intro > *:nth-child(4) { animation-delay: 1.56s; }
+
+/* 11. Primary CTA: soft glow pulse */
+@keyframes cta-glow {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 40%, transparent); }
+  50%      { box-shadow: 0 0 0 10px transparent; }
+}
+.cta-glow { animation: cta-glow 2.8s ease-out infinite; }
+
+/* ---------------------------------------------------------------------------
+   Landing page animations, part 2  (append to the END of frontend/src/index.css,
+   after the part-1 block). Needs the part-1 block already present.
+--------------------------------------------------------------------------- */
+
+/* 12. Scroll progress bar (fixed to the top of the screen) */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  height: 3px;
+  pointer-events: none;
+}
+.scroll-progress > span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--primary), #af52de, var(--warning));
+}
+
+/* 13. Floating array cells behind the hero */
+@keyframes float-up {
+  0%   { transform: translate3d(0, 0, 0) rotate(var(--r0, -8deg)); opacity: 0; }
+  12%  { opacity: var(--o, 0.5); }
+  85%  { opacity: var(--o, 0.5); }
+  100% { transform: translate3d(var(--dx, 30px), -115vh, 0) rotate(var(--r1, 10deg)); opacity: 0; }
+}
+.floaters {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.floater {
+  position: absolute;
+  bottom: -70px;
+  left: var(--x);
+  display: grid;
+  place-items: center;
+  width: var(--s, 2.6rem);
+  height: var(--s, 2.6rem);
+  border-radius: 0.6rem;
+  border: 1px solid var(--border-strong);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  backdrop-filter: blur(3px);
+  font: 600 0.8rem ui-monospace, 'SF Mono', Menlo, monospace;
+  color: var(--muted-foreground);
+  filter: blur(var(--b, 0px));
+  opacity: 0;
+  animation: float-up var(--t, 18s) linear var(--w, 0s) infinite;
+}
+.floater.hot {
+  background: color-mix(in srgb, var(--primary) 85%, transparent);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+/* 14. 3D tilt + glare on the demo window */
+.tilt-scene { perspective: 1100px; }
+.tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.18s ease-out;
+  will-change: transform;
+}
+.tilt-card[data-live='true'] { transition: transform 0.06s linear; }
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: 0.875rem;
+  pointer-events: none;
+  opacity: var(--go, 0);
+  transition: opacity 0.25s;
+  background: radial-gradient(520px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.55), transparent 55%);
+  mix-blend-mode: soft-light;
+}
+.dark .tilt-glare {
+  background: radial-gradient(520px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.16), transparent 55%);
+  mix-blend-mode: normal;
+}
+
+/* 15. Shine sweep across the primary button */
+@keyframes shine {
+  0%, 62% { transform: translateX(-130%) skewX(-18deg); }
+  100%    { transform: translateX(330%) skewX(-18deg); }
+}
+.shine { position: relative; overflow: hidden; }
+.shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 36%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: shine 4.2s ease-in-out 1.6s infinite;
+  pointer-events: none;
+}
+
+/* 16. Live bubble-sort strip */
+.sort-bars { display: flex; height: 7rem; align-items: flex-end; gap: 5px; }
+.sort-bar {
+  flex: 1;
+  border-radius: 4px 4px 2px 2px;
+  background: color-mix(in srgb, var(--foreground) 13%, transparent);
+  transition: height 0.09s ease-out, background-color 0.09s;
+}
+.sort-bar[data-state='compare'] { background: var(--primary); }
+.sort-bar[data-state='swap']    { background: var(--warning); }
+.sort-bar[data-state='sorted']  { background: var(--success); }
+
+/* 17. Topic ticker */
+@keyframes ticker { to { transform: translateX(-50%); } }
+.ticker {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.ticker-track { display: flex; width: max-content; gap: 0.6rem; animation: ticker 40s linear infinite; }
+.ticker:hover .ticker-track,
+.ticker:focus-within .ticker-track { animation-play-state: paused; }
+
+/* 18. Feature cards: cursor spotlight, icon wiggle, link arrow slide */
+.spotlight-card { position: relative; overflow: hidden; }
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--primary) 16%, transparent), transparent 70%);
+}
+.spotlight-card:hover::before { opacity: 1; }
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); }
+  25%      { transform: rotate(-12deg) scale(1.1); }
+  60%      { transform: rotate(9deg) scale(1.1); }
+}
+.spotlight-card:hover .card-icon svg { animation: wiggle 0.6s ease-in-out; }
+.card-link { transition: column-gap 0.15s; }
+.spotlight-card:hover .card-link { column-gap: 0.55rem; }
+
+/* 19. Logo tilts on hover (the <Logo> link already has the "group" class) */
+.logo-mark { transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.group:hover .logo-mark { transform: rotate(-14deg) scale(1.08); }
