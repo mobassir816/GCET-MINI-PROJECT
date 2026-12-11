@@ -22,7 +22,7 @@ const itemVariants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const },
   },
 };
 
@@ -36,7 +36,8 @@ export function AnimatedLandingHero() {
     return () => clearInterval(timer);
   }, []);
 
-  const currentStep = BST_STEPS[stepIndex];
+  const currentStep = BST_STEPS[stepIndex] ?? BST_STEPS[0];
+  if (!currentStep) return null;
 
   return (
     <div className="relative overflow-hidden bg-[#060913] text-white">
