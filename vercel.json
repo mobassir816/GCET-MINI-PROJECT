@@ -3,11 +3,15 @@
   "services": {
     "backend": {
       "root": "backend",
-      "framework": "express"
+      "framework": "express",
+      "installCommand": "npm install --prefix ..",
+      "buildCommand": "npm run build --workspace=@dsa/shared --prefix .. && npm run build"
     },
     "frontend": {
       "root": "frontend",
-      "framework": "vite"
+      "framework": "vite",
+      "installCommand": "npm install --prefix ..",
+      "buildCommand": "npm run build --workspace=@dsa/shared --prefix .. && npm run build"
     }
   },
   "rewrites": [
