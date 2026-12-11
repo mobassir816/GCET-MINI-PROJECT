@@ -4,13 +4,13 @@
     "backend": {
       "root": "backend",
       "framework": "express",
-      "installCommand": "npm install --prefix ..",
+      "installCommand": "npm install --include=dev --prefix ..",
       "buildCommand": "npm run build --workspace=@dsa/shared --prefix .. && npm run build"
     },
     "frontend": {
       "root": "frontend",
       "framework": "vite",
-      "installCommand": "npm install --prefix ..",
+      "installCommand": "npm install --include=dev --prefix .. && npm install --include=dev",
       "buildCommand": "npm run build --workspace=@dsa/shared --prefix .. && npm run build"
     }
   },
